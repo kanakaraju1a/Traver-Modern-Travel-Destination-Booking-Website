@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Traver – Discover The Best Destinations In The World</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --orange: #FF6B35;
+      --orange-light: #FF8C5A;
+      --orange-bg: #FFF4EE;
+      --dark: #1A1A2E;
+      --text: #4A4A6A;
+      --light-gray: #F8F9FA;
+      --border: #E8E8F0;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 24px rgba(0,0,0,.07);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: padding .3s ease, box-shadow .3s ease;
+    }
+    .navbar.scrolled {
+      padding: 8px 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,.12);
+    }
+    .navbar-brand {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--dark) !important;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.3px;
+    }
+    .navbar-brand .brand-icon {
+      background: var(--orange);
+      color: #fff;
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+      transition: transform .3s ease;
+    }
+    .navbar-brand:hover .brand-icon { transform: rotate(-10deg) scale(1.1); }
+
+    .navbar-toggler {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      padding: 6px;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23FF6B35' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+    }
+
+    /* Mobile nav slide down animation */
+    #mainNav {
+      transition: all .35s ease;
+    }
+    #mainNav.collapsing {
+      overflow: hidden;
+    }
+
+    .nav-link {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--text) !important;
+      padding: 6px 14px !important;
+      transition: color .2s;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 14px;
+      width: 0; height: 2px;
+      background: var(--orange);
+      border-radius: 2px;
+      transition: width .25s ease;
+    }
+    .nav-link:hover { color: var(--orange) !important; }
+    .nav-link:hover::after { width: calc(100% - 28px); }
+
+    .btn-signup {
+      border: 1.5px solid var(--orange);
+      color: var(--orange);
+      border-radius: 8px;
+      font-size: .85rem;
+      font-weight: 600;
+      padding: 7px 20px;
+      background: transparent;
+      transition: all .25s ease;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-signup:hover { background: var(--orange); color: #fff; transform: translateY(-1px); }
+    .btn-login {
+      background: var(--orange);
+      color: #fff;
+      border-radius: 8px;
+      font-size: .85rem;
+      font-weight: 600;
+      padding: 7px 20px;
+      border: none;
+      transition: all .25s ease;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-login:hover { background: var(--orange-light); color: #fff; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero-section {
+      padding: 80px 0 60px;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .hero-label {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .hero-label::after { content: ''; flex: 1; max-width: 40px; height: 2px; background: var(--orange); border-radius: 2px; }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--orange);
+    }
+    .hero-desc {
+      font-size: .92rem;
+      color: var(--text);
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+    .search-bar {
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.13);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: 500px;
+      transition: box-shadow .3s;
+    }
+    .search-bar:hover { box-shadow: 0 12px 50px rgba(255,107,53,.18); }
+    .search-field {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .search-field i { color: var(--orange); font-size: 1rem; }
+    .search-field label {
+      font-size: .68rem;
+      color: #bbb;
+      display: block;
+      margin-bottom: 2px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .search-field input {
+      border: none; outline: none;
+      font-size: .82rem;
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      background: transparent;
+      width: 100%;
+      font-weight: 500;
+    }
+    .search-divider { width: 1px; height: 36px; background: var(--border); flex-shrink: 0; }
+    .btn-get-started {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: .82rem;
+      font-weight: 600;
+      padding: 11px 22px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all .25s ease;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-get-started:hover { background: var(--orange-light); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(255,107,53,.35); }
+
+    /* Hero image grid */
+    .hero-grid { position: relative; }
+    .hero-img-top {
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-img-top img {
+      width: 100%; height: 220px;
+      object-fit: cover;
+      border-radius: 22px;
+      transition: transform .5s ease;
+      display: block;
+    }
+    .hero-img-top:hover img { transform: scale(1.05); }
+    .hero-row-imgs { display: flex; gap: 14px; margin-top: 14px; }
+    .hero-img-sm { border-radius: 16px; overflow: hidden; flex: 1; }
+    .hero-img-sm img {
+      width: 100%; height: 130px;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: transform .5s ease;
+      display: block;
+    }
+    .hero-img-sm:hover img { transform: scale(1.07); }
+    .badge-destinations {
+      position: absolute;
+      bottom: -14px; left: 20px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 10px 16px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.13);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .badge-destinations .icon-box {
+      background: var(--orange);
+      color: #fff;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+    }
+    .badge-destinations .bd-text strong {
+      display: block; font-size: .82rem; color: var(--dark); font-weight: 700;
+    }
+    .badge-destinations .bd-text span { font-size: .7rem; color: #aaa; }
+    .badge-verified {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: rgba(26,26,46,.85);
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: .72rem;
+      font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+      backdrop-filter: blur(8px);
+    }
+    .badge-verified i { color: #4ade80; }
+
+    /* Floating animation for hero images */
+    .hero-grid { animation: heroFloat 5s ease-in-out infinite; }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ── ABOUT ── */
+    .about-section { padding: 90px 0; background: var(--white); }
+    .section-label {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--orange);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .section-label::before { content: ''; width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.3px;
+    }
+    .section-desc { font-size: .88rem; color: var(--text); line-height: 1.85; margin-bottom: 32px; }
+    .stat-item strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--dark);
+      display: block;
+      line-height: 1;
+    }
+    .stat-item span { font-size: .78rem; color: var(--text); font-weight: 500; }
+    .stat-divider { width: 1px; background: var(--border); align-self: stretch; }
+
+    .about-imgs { position: relative; }
+    .about-img-main { border-radius: 22px; overflow: hidden; }
+    .about-img-main img {
+      width: 100%; height: 280px; object-fit: cover; border-radius: 22px;
+      transition: transform .5s ease; display: block;
+    }
+    .about-img-main:hover img { transform: scale(1.04); }
+    .about-img-overlay {
+      position: absolute;
+      bottom: -20px; right: -16px;
+      width: 55%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 4px solid var(--white);
+      box-shadow: 0 12px 36px rgba(0,0,0,.18);
+    }
+    .about-img-overlay img { width: 100%; height: 160px; object-fit: cover; border-radius: 14px; display: block; }
+
+    /* ── FEATURES ── */
+    .features-section { padding: 80px 0; background: var(--light-gray); }
+    .feature-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,.06);
+      transition: transform .35s ease, box-shadow .35s ease;
+      height: 100%;
+      border: 1px solid rgba(0,0,0,.04);
+    }
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(255,107,53,.16);
+    }
+    .feature-icon {
+      background: var(--orange-bg);
+      color: var(--orange);
+      width: 62px; height: 62px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin: 0 auto 20px;
+      transition: transform .3s ease, background .3s ease;
+    }
+    .feature-card:hover .feature-icon {
+      background: var(--orange);
+      color: #fff;
+      transform: scale(1.1) rotate(-5deg);
+    }
+    .feature-card h5 {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+    .feature-card p { font-size: .82rem; color: var(--text); line-height: 1.75; }
+
+    /* ── TOP DESTINATIONS ── */
+    .destinations-section { padding: 90px 0; background: var(--white); }
+    .destinations-section .section-title { text-align: center; }
+    .destinations-section .section-label { justify-content: center; }
+    .destinations-section .section-label::before { display: none; }
+    .destinations-section .section-label::after { content: ''; width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
+    .destinations-section > .container > p { text-align: center; font-size: .85rem; max-width: 500px; margin: 0 auto 36px; }
+
+    .dest-search-bar {
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 6px 32px rgba(0,0,0,.1);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      transition: box-shadow .3s;
+    }
+    .dest-search-bar:hover { box-shadow: 0 10px 42px rgba(255,107,53,.14); }
+    .dest-field {
+      display: flex; align-items: center; gap: 8px; flex: 1; min-width: 120px;
+    }
+    .dest-field i { color: var(--orange); }
+    .dest-field label { font-size: .66rem; color: #bbb; display: block; margin-bottom: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+    .dest-field input {
+      border: none; outline: none; font-size: .8rem;
+      color: var(--dark); font-family: 'DM Sans', sans-serif;
+      background: transparent; width: 100%; font-weight: 500;
+    }
+
+    .dest-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 22px rgba(0,0,0,.08);
+      transition: transform .35s ease, box-shadow .35s ease;
+      position: relative;
+      background: var(--white);
+    }
+    .dest-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 44px rgba(0,0,0,.15);
+    }
+    .dest-card img {
+      width: 100%; height: 200px; object-fit: cover;
+      transition: transform .5s ease;
+      display: block;
+    }
+    .dest-card:hover img { transform: scale(1.07); }
+    .dest-card-rating {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(8px);
+      border-radius: 9px;
+      padding: 4px 10px;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--dark);
+      display: flex; align-items: center; gap: 4px;
+    }
+    .dest-card-rating i { color: #f59e0b; font-size: .7rem; }
+    .dest-card-body {
+      padding: 15px 16px;
+      background: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .dest-card-body .dest-name {
+      font-size: .9rem; font-weight: 700; color: var(--dark); margin-bottom: 4px; letter-spacing: -0.2px;
+    }
+    .dest-card-body .dest-location {
+      font-size: .73rem; color: #aaa; display: flex; align-items: center; gap: 4px;
+    }
+    .dest-card-body .dest-location i { color: var(--orange); font-size: .7rem; }
+    .dest-price {
+      background: var(--orange);
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: .82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn-view-more {
+      display: block;
+      margin: 38px auto 0;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 40px;
+      font-size: .88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .25s ease;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-view-more:hover { background: var(--orange-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,53,.3); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section { padding: 90px 0; background: var(--light-gray); }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 34px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.07);
+      border: 1px solid rgba(0,0,0,.04);
+    }
+    .testimonial-card .quote-icon {
+      font-size: 2.5rem;
+      color: var(--orange);
+      line-height: 1;
+      margin-bottom: 14px;
+      opacity: .8;
+    }
+    .testimonial-card p { font-size: .85rem; color: var(--text); line-height: 1.85; margin-bottom: 22px; font-style: italic; }
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-img {
+      width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+      border: 2.5px solid var(--orange);
+      display: block;
+    }
+    .reviewer strong { font-size: .88rem; color: var(--dark); display: block; font-weight: 700; }
+    .reviewer span { font-size: .75rem; color: #aaa; }
+    .stars { color: #f59e0b; font-size: .78rem; margin-top: 2px; }
+
+    .testi-imgs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 82px);
+      gap: 8px;
+    }
+    .testi-imgs-grid img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: transform .35s ease;
+      display: block;
+    }
+    .testi-imgs-grid img:hover { transform: scale(1.06); }
+    .testi-imgs-grid img:first-child { grid-column: span 2; grid-row: span 2; height: 172px; }
+
+    /* ── CTA BANNER ── */
+    .cta-section {
+      padding: 90px 0;
+      background: linear-gradient(135deg, #fff4ee 0%, #ffe8d8 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,107,53,.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, rgba(255,107,53,.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 14px;
+      position: relative; z-index: 1;
+    }
+    .cta-section p { font-size: .9rem; color: var(--text); margin-bottom: 30px; position: relative; z-index: 1; }
+    .btn-cta {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 44px;
+      font-size: .92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .25s ease;
+      font-family: 'DM Sans', sans-serif;
+      position: relative; z-index: 1;
+      box-shadow: 0 8px 28px rgba(255,107,53,.35);
+    }
+    .btn-cta:hover { background: var(--orange-light); transform: scale(1.05); box-shadow: 0 12px 36px rgba(255,107,53,.45); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #ccc;
+      padding: 60px 0 0;
+    }
+    .footer-brand {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .footer-brand .brand-icon {
+      background: var(--orange);
+      color: #fff;
+      width: 32px; height: 32px;
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+    }
+    footer p { font-size: .82rem; line-height: 1.85; }
+    .footer-email-input {
+      display: flex;
+      background: rgba(255,255,255,.07);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 16px;
+      border: 1px solid rgba(255,255,255,.1);
+      transition: border-color .2s;
+    }
+    .footer-email-input:focus-within { border-color: var(--orange); }
+    .footer-email-input input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: .82rem;
+      font-family: 'DM Sans', sans-serif;
+      padding: 11px 14px;
+      flex: 1;
+    }
+    .footer-email-input input::placeholder { color: rgba(255,255,255,.3); }
+    .footer-email-input button {
+      background: var(--orange);
+      border: none;
+      color: #fff;
+      padding: 11px 16px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .footer-email-input button:hover { background: var(--orange-light); }
+    .footer-heading {
+      color: var(--white);
+      font-size: .92rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.2px;
+    }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 9px; }
+    .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: .82rem;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+    .social-icons { display: flex; gap: 10px; margin-top: 10px; }
+    .social-icons a {
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      width: 38px; height: 38px;
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+      text-decoration: none;
+      transition: all .25s ease;
+    }
+    .social-icons a:hover { background: var(--orange); transform: translateY(-2px); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 18px 0;
+      margin-top: 50px;
+      font-size: .78rem;
+      color: rgba(255,255,255,.35);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-30px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: .15s; }
+    .delay-2 { transition-delay: .3s; }
+    .delay-3 { transition-delay: .45s; }
+
+    /* Hero initial animation */
+    .hero-animate-left {
+      animation: slideRight .8s ease forwards;
+    }
+    .hero-animate-right {
+      animation: fadeUp .9s .2s ease both;
+    }
+
+    /* Pulse animation for CTA button */
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 8px 28px rgba(255,107,53,.35); }
+      50% { box-shadow: 0 8px 44px rgba(255,107,53,.6); }
+    }
+    .btn-cta { animation: pulse 2.5s ease-in-out infinite; }
+    .btn-cta:hover { animation: none; }
+
+    /* Image shimmer loading */
+    img {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    img.loaded { animation: none; background: none; }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Smooth counter animation */
+    .stat-item strong { transition: color .3s; }
+    .stat-item:hover strong { color: var(--orange); }
+
+    @media (max-width: 992px) {
+      #mainNav {
+        background: rgba(255,255,255,.98);
+        border-radius: 16px;
+        margin-top: 12px;
+        padding: 16px 20px;
+        box-shadow: 0 12px 40px rgba(0,0,0,.12);
+      }
+      #mainNav .navbar-nav { margin-bottom: 16px; }
+      #mainNav .nav-link { padding: 10px 8px !important; border-bottom: 1px solid var(--border); }
+      #mainNav .nav-link::after { display: none; }
+      #mainNav .d-flex { justify-content: center; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 2.4rem; }
+      .section-title { font-size: 1.8rem; }
+      .cta-section h2 { font-size: 1.8rem; }
+      .about-img-overlay { display: none; }
+      .search-bar { flex-wrap: wrap; gap: 10px; max-width: 100%; }
+      .hero-section { padding: 50px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ NAVBAR ══════════════════════ -->
+<nav class="navbar navbar-expand-lg" id="mainNavbar">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <span class="brand-icon"><i class="fa-solid fa-plane-departure"></i></span>
+      Traver
+    </a>
+    <button class="navbar-toggler border-0" type="button" id="navToggler" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#" data-nav="home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about" data-nav="about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#destinations" data-nav="dest">Destinations</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features" data-nav="feat">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-nav="blog">Blog</a></li>
+      </ul>
+      <div class="d-flex gap-2">
+        <button class="btn-signup">Sign Up</button>
+        <button class="btn-login">Login</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section class="hero-section" id="home">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Left -->
+      <div class="col-lg-6 hero-animate-left">
+        <div class="hero-label">
+          <i class="fa-solid fa-location-dot"></i>
+          Explore the World
+        </div>
+        <h1 class="hero-title">
+          Discover The<br/>Best <em>Destinations</em><br/>In The World
+        </h1>
+        <p class="hero-desc">
+          Let's find your dream destinations — we recommend beautiful places and affordable trips for you and your beloved family.
+        </p>
+        <div class="search-bar">
+          <div class="search-field">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <label>Location</label>
+              <input type="text" placeholder="Where are you going?" />
+            </div>
+          </div>
+          <div class="search-divider"></div>
+          <div class="search-field">
+            <i class="fa-regular fa-calendar"></i>
+            <div>
+              <label>Select Date</label>
+              <input type="text" placeholder="Choose a date" />
+            </div>
+          </div>
+          <button class="btn-get-started">Search</button>
+        </div>
+      </div>
+      <!-- Right image grid -->
+      <div class="col-lg-6 hero-animate-right">
+        <div class="hero-grid">
+          <div class="hero-img-top position-relative">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Beach destination" />
+            <div class="badge-verified"><i class="fa-solid fa-circle-check"></i> 100% Verified</div>
+            <div class="badge-destinations">
+              <div class="icon-box"><i class="fa-solid fa-map-marker-alt"></i></div>
+              <div class="bd-text">
+                <strong>100+ Destinations</strong>
+                <span>Trusted by thousands of travelers</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-row-imgs" style="margin-top:28px">
+            <div class="hero-img-sm">
+              <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Mountain" />
+            </div>
+            <div class="hero-img-sm">
+              <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&q=80" alt="Overwater bungalows" />
+            </div>
+            <div class="hero-img-sm">
+              <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&q=80" alt="Travel" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ ABOUT ══════════════════════ -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Images -->
+      <div class="col-lg-5 fade-up">
+        <div class="about-imgs">
+          <div class="about-img-main">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=80" alt="Beautiful landscape" />
+          </div>
+          <div class="about-img-overlay">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&q=80" alt="Hot air balloons" />
+          </div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="col-lg-7 fade-up delay-1">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">We Recommend Beautiful Destinations Every Month</h2>
+        <p class="section-desc">
+          Let's chase your dream destinations — we provide many destinations and offer the best destinations every week, tailored for you and your family.
+        </p>
+        <div class="d-flex align-items-center gap-4 flex-wrap">
+          <div class="stat-item">
+            <strong>2000+</strong>
+            <span>Our Explorers</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <strong>100+</strong>
+            <span>Destinations</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <strong>20+</strong>
+            <span>Years Experience</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FEATURES ══════════════════════ -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-4 fade-up">
+        <div class="section-label">What We Give</div>
+        <h2 class="section-title">Best Features<br/>For You</h2>
+        <p class="section-desc">
+          We will provide the best features for those of you who want to travel comfortably with your family.
+        </p>
+      </div>
+      <div class="col-lg-8">
+        <div class="row g-4">
+          <div class="col-md-4 fade-up delay-1">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <h5>Lots of Choices</h5>
+              <p>We have provided several choices of destinations and very cheap travelling packages.</p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-up delay-2">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fa-solid fa-user-tie"></i></div>
+              <h5>Best Tour Guide</h5>
+              <p>We provide professional tour guides who understand the destination deeply.</p>
+            </div>
+          </div>
+          <div class="col-md-4 fade-up delay-3">
+            <div class="feature-card">
+              <div class="feature-icon"><i class="fa-solid fa-ticket-simple"></i></div>
+              <h5>Easy Booking</h5>
+              <p>We make it easy to book tickets or reserve the perfect spot for your journey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ DESTINATIONS ══════════════════════ -->
+<section class="destinations-section" id="destinations">
+  <div class="container">
+    <div class="section-label">Top Destination</div>
+    <h2 class="section-title">Let's <em style="color:var(--orange);font-style:normal;">Explore</em> Your Dream Destination!</h2>
+    <p class="mt-3">We recommend popular destinations every week so you can always discover something new with Traver.</p>
+
+    <!-- Dest search bar -->
+    <div class="dest-search-bar">
+      <div class="dest-field">
+        <i class="fa-solid fa-location-dot"></i>
+        <div>
+          <label>Location</label>
+          <input type="text" placeholder="Where are you going?" />
+        </div>
+      </div>
+      <div class="search-divider"></div>
+      <div class="dest-field">
+        <i class="fa-solid fa-users"></i>
+        <div>
+          <label>Person</label>
+          <input type="text" placeholder="How many people?" />
+        </div>
+      </div>
+      <div class="search-divider"></div>
+      <div class="dest-field">
+        <i class="fa-regular fa-calendar-check"></i>
+        <div>
+          <label>Check In</label>
+          <input type="text" placeholder="01 August 2025" />
+        </div>
+      </div>
+      <div class="search-divider"></div>
+      <div class="dest-field">
+        <i class="fa-regular fa-calendar-xmark"></i>
+        <div>
+          <label>Check Out</label>
+          <input type="text" placeholder="16 August 2025" />
+        </div>
+      </div>
+      <button class="btn-get-started">Search</button>
+    </div>
+
+    <!-- Cards row 1 -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-4 fade-up">
+        <div class="dest-card">
+          <div class="dest-card-rating"><i class="fa-solid fa-star"></i> 4.4</div>
+          <img src="https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=600&q=80" alt="Karangan Beach" />
+          <div class="dest-card-body">
+            <div>
+              <div class="dest-name">Karangan Beach</div>
+              <div class="dest-location"><i class="fa-solid fa-location-dot"></i> Labuan Bajo, Indonesia</div>
+            </div>
+            <div class="dest-price">$200</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up delay-1">
+        <div class="dest-card">
+          <div class="dest-card-rating"><i class="fa-solid fa-star"></i> 4.6</div>
+          <img src="https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=600&q=80" alt="Kepunuh Beach" />
+          <div class="dest-card-body">
+            <div>
+              <div class="dest-name">Kepunuh Beach</div>
+              <div class="dest-location"><i class="fa-solid fa-location-dot"></i> Bali, Indonesia</div>
+            </div>
+            <div class="dest-price">$250</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up delay-2">
+        <div class="dest-card">
+          <div class="dest-card-rating"><i class="fa-solid fa-star"></i> 4.5</div>
+          <img src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?w=600&q=80" alt="Kucubung Beach" />
+          <div class="dest-card-body">
+            <div>
+              <div class="dest-name">Kucubung Beach</div>
+              <div class="dest-location"><i class="fa-solid fa-location-dot"></i> Labuan Bajo, Indonesia</div>
+            </div>
+            <div class="dest-price">$350</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards row 2 -->
+    <div class="row g-4">
+      <div class="col-md-4 fade-up">
+        <div class="dest-card">
+          <div class="dest-card-rating"><i class="fa-solid fa-star"></i> 4.3</div>
+          <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600&q=80" alt="Lumukutan Beach" />
+          <div class="dest-card-body">
+            <div>
+              <div class="dest-name">Lumukutan Beach</div>
+              <div class="dest-location"><i class="fa-solid fa-location-dot"></i> Natuna, Indonesia</div>
+            </div>
+            <div class="dest-price">$200</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up delay-1">
+        <div class="dest-card">
+          <div class="dest-card-rating"><i class="fa-solid fa-star"></i> 4.7</div>
+          <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=600&q=80" alt="Curuti Beach" />
+          <div class="dest-card-body">
+            <div>
+              <div class="dest-name">Curuti Beach</div>
+              <div class="dest-location"><i class="fa-solid fa-location-dot"></i> Pontianak, Indonesia</div>
+            </div>
+            <div class="dest-price">$250</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 fade-up delay-2">
+        <div class="dest-card">
+          <div class="dest-card-rating"><i class="fa-solid fa-star"></i> 4.4</div>
+          <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80" alt="Kapuas Beach" />
+          <div class="dest-card-body">
+            <div>
+              <div class="dest-name">Kapuas Beach</div>
+              <div class="dest-location"><i class="fa-solid fa-location-dot"></i> Semarang, Indonesia</div>
+            </div>
+            <div class="dest-price">$350</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-view-more">View More Destinations</button>
+  </div>
+</section>
+
+<!-- ══════════════════════ TESTIMONIALS ══════════════════════ -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 fade-up">
+        <div class="section-label">What They Say</div>
+        <h2 class="section-title">What Our Customers Say About Us</h2>
+        <div class="testimonial-card mt-4">
+          <div class="quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+          <p>"This platform is very helpful because there are many beautiful destinations here and this platform really helps me in finding beautiful destinations and very good service so I really like to use Traver when I want to go travelling with my family."</p>
+          <div class="reviewer">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Park Tayeng" class="reviewer-img" />
+            <div>
+              <strong>Park Tayeng</strong>
+              <span>Travel Enthusiast</span>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 fade-up delay-1">
+        <div class="testi-imgs-grid">
+          <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&q=80" alt="Travel 1" />
+          <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?w=300&q=80" alt="Travel 2" />
+          <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=300&q=80" alt="Travel 3" />
+          <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=300&q=80" alt="Travel 4" />
+          <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=300&q=80" alt="Travel 5" />
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&q=80" alt="Travel 6" />
+          <img src="https://images.unsplash.com/photo-1502791451862-7bd8c1df43a7?w=300&q=80" alt="Travel 7" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CTA ══════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Don't Miss The 50% Discount &amp;<br/>Explore the Beauty of the World</h2>
+    <p>We have many special offers especially for you — book now and save big!</p>
+    <button class="btn-cta">Get Started Now</button>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-brand">
+          <span class="brand-icon"><i class="fa-solid fa-plane-departure"></i></span>
+          Traver
+        </div>
+        <p>Your trusted travel companion for discovering the world's most beautiful destinations.</p>
+        <div class="footer-email-input">
+          <input type="email" placeholder="Enter your email" />
+          <button><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+        <p class="mt-2" style="font-size:.75rem;color:#666;">
+          <i class="fa-solid fa-envelope" style="color:var(--orange);margin-right:5px;"></i>
+          <a href="mailto:enjoytech8@gmail.com" style="color:#aaa;text-decoration:none;">enjoytech8@gmail.com</a>
+        </p>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h6 class="footer-heading">About</h6>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h6 class="footer-heading">Company</h6>
+        <ul class="footer-links">
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Partner with Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6">
+        <h6 class="footer-heading">Support</h6>
+        <ul class="footer-links">
+          <li><a href="#">Account</a></li>
+          <li><a href="#">Support Center</a></li>
+          <li><a href="#">Feedback</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Accessibility</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <h6 class="footer-heading">Social Media</h6>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>&copy; 2025 Traver. All rights reserved.</span>
+      <span>Copyright Reserved &mdash; <strong style="color:var(--orange);">ProjectHub Raj</strong></span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /* ── IMAGE LOADED CLASS ── */
+  document.querySelectorAll('img').forEach(img => {
+    if (img.complete) img.classList.add('loaded');
+    else img.addEventListener('load', () => img.classList.add('loaded'));
+    img.addEventListener('error', () => {
+      // Fallback: show a colored placeholder instead of broken image
+      img.style.background = 'linear-gradient(135deg,#ffe8d8,#ffd0b5)';
+      img.classList.add('loaded');
+    });
+  });
+
+  /* ── NAVBAR: SCROLL SHRINK ── */
+  const navbar = document.getElementById('mainNavbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── NAVBAR: CUSTOM TOGGLE (hamburger) ── */
+  const navToggler = document.getElementById('navToggler');
+  const navCollapse = document.getElementById('mainNav');
+  const bsCollapse = new bootstrap.Collapse(navCollapse, { toggle: false });
+
+  navToggler.addEventListener('click', (e) => {
+    e.stopPropagation();
+    bsCollapse.toggle();
+  });
+
+  /* ── NAVBAR: CLICK ANYWHERE OUTSIDE TO CLOSE ── */
+  document.addEventListener('click', (e) => {
+    if (navCollapse.classList.contains('show')) {
+      if (!navCollapse.contains(e.target) && !navToggler.contains(e.target)) {
+        bsCollapse.hide();
+      }
+    }
+  });
+
+  /* ── NAVBAR: NAV LINK CLICK → SCROLL & CLOSE ── */
+  navCollapse.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href && href !== '#') {
+        e.preventDefault();
+        bsCollapse.hide();
+        setTimeout(() => {
+          const target = document.querySelector(href);
+          if (target) {
+            const offset = navbar.offsetHeight + 12;
+            const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        }, 320); // wait for nav to close first
+      } else {
+        bsCollapse.hide();
+      }
+    });
+  });
+
+  /* ── SCROLL-TRIGGERED FADE-UP ── */
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
